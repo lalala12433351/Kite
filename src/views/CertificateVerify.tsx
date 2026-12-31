@@ -1,7 +1,6 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
-import { Link } from '@/lib/router';
 
 type CertificateResult = {
   certificateNumber: string;
@@ -136,13 +135,6 @@ function CertificateVerify() {
               </dl>
             </div>
           )}
-
-          <p className="certificate-verify-admin-link">
-            Institute staff:{' '}
-            <Link to="/superadmin?tab=certificates">
-              Superadmin Portal
-            </Link>
-          </p>
         </div>
       </div>
     </div>
