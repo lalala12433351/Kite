@@ -46,7 +46,7 @@ function Footer() {
           </a>
         </li>
         <li>
-          <a href="https://api.whatsapp.com/send/?phone=919008112707&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" className="tooltip-btn">
+          <a href="https://api.whatsapp.com/send/?phone=918147016007&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" className="tooltip-btn">
             <span className="tooltip-txt">WhatsApp</span>
             <img src={getAssetUrl("icons/whatsapp-icon-footer.svg")} alt="WhatsApp"/>
           </a>

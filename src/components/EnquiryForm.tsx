@@ -188,7 +188,7 @@ function EnquiryForm({ isOpen, onClose, preSelectedCourse = '', formTitle = 'Enq
             )}
             {showMessage && messageType === 'error' && (
               <OutputMessage variant="error">
-                Sorry, we could not send your message. Please try again or call +91 70228 33935.
+                Sorry, we could not send your message. Please try again or call +91 81470 16007.
               </OutputMessage>
             )}
 

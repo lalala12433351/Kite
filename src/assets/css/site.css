@@ -760,10 +760,9 @@ span.marking::after {
     padding: 0;
     font-family: "Alexandria", serif;
     font-size: 18px;
-    font-weight: 200;
+    font-weight: 400;
     color: inherit;
     cursor: pointer;
-    text-transform: uppercase;
 }
 .nav-dropdown__trigger .text {
     display: block;
@@ -919,7 +918,6 @@ body.inside-page .rt {
     position: relative;
     top: 0;
     right: 0;
-    text-transform: uppercase;
     text-align: right;
     width: 100%;
     z-index: 99;
@@ -3757,12 +3755,11 @@ footer a.active {
     font-size: 18px;
     white-space: nowrap;
     margin: 7px 0 0;
-    font-weight: 200;
+    font-weight: 400;
     cursor: pointer !important;
     float: right;
     width: 100% !important;
     text-align: right;
-    text-transform: uppercase;
 }
 .nav-menu a.item.active,
 .nav-menu button.item.active {
@@ -9221,14 +9218,14 @@ input[type="file"]::file-selector-button {
     flex: 1 1 280px;
 }
 
-.news-explore__search::before {
-    content: '🔍';
+.news-explore__search-icon {
     position: absolute;
     left: 18px;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 18px;
-    opacity: 0.5;
+    color: #0a377f;
+    opacity: 0.6;
+    pointer-events: none;
 }
 
 .news-explore__search input {
@@ -9584,6 +9581,10 @@ article.news-mini-card {
     flex-direction: column;
     gap: 10px;
     margin: 10px 0 0;
+}
+
+.news-sidebar-card__list li svg {
+    flex-shrink: 0;
 }
 
 .news-sidebar-card__list li {

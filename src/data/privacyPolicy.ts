@@ -80,7 +80,7 @@ export const privacyPolicySections = [
     body: [
       'Kite Institute of Aviation & Hospitality',
       'Venus Building, 3rd Floor, 3rd Main, 1, 2 Kalyanamantappa, Jakkasandra, Koramangala, Bengaluru, Karnataka 560034',
-      'Phone: +91 70228 33935',
+      'Phone: +91 81470 16007',
       'Email: enquiry@kiteaviation.in',
       'For privacy-related requests, include "Privacy request" in your subject line so we can respond promptly.',
     ],

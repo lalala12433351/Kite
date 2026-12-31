@@ -101,7 +101,7 @@ function PrivacyPopup({ isOpen, onClose }) {
           <p>
             Questions? Email{' '}
             <a href="mailto:enquiry@kiteaviation.in">enquiry@kiteaviation.in</a> or call{' '}
-            <a href="tel:+917022833935">+91 70228 33935</a>.
+            <a href="tel:+918147016007">+91 81470 16007</a>.
           </p>
           <button type="button" className="privacy-popup__accept" onClick={onClose}>
             I understand

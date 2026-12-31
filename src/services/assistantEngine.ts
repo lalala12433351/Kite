@@ -63,7 +63,7 @@ function coursesSnippet() {
   return courses.map((c, i) => `${i + 1}. ${c.title}`).join('\n');
 }
 
-const CONTACT_LINE = '📞 +91 70228 33935 · ✉️ enquiry@kiteaviation.in';
+const CONTACT_LINE = '📞 +91 81470 16007 · ✉️ enquiry@kiteaviation.in';
 
 const DEFAULT_INSTITUTE_FALLBACK = (hasInstituteContext) => {
   const intro = hasInstituteContext

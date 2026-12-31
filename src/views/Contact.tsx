@@ -37,7 +37,7 @@ function Contact() {
                 Jakkasandra, Koramangala<br />
                 Bengaluru, Karnataka 560034
                 <br /><br />
-                Tel: <strong>+91 70228 33935</strong><br />
+                Tel: <strong>+91 81470 16007</strong><br />
                 Email: <a href="mailto:enquiry@kiteaviation.in">enquiry@kiteaviation.in</a><br /><br />
                 {' '}
               </div>

@@ -59,8 +59,8 @@ function KiteItDepartment() {
             <a href="mailto:enquiry@kiteaviation.in" className="kite-it-btn kite-it-btn--primary">
               enquiry@kiteaviation.in
             </a>
-            <a href="tel:+917022833935" className="kite-it-btn kite-it-btn--ghost">
-              +91 70228 33935
+            <a href="tel:+918147016007" className="kite-it-btn kite-it-btn--ghost">
+              +91 81470 16007
             </a>
           </div>
         </div>

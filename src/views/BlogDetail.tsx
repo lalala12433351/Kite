@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from '@/lib/router';
 import type { BlogBlock, BlogPost } from '@/lib/blogShared';
+import { SearchIcon } from '@/src/components/ContactIcons';
 import { formatNewsDate } from '@/src/utils/newsUtils';
 
 function plainText(value: string) {
@@ -270,6 +271,7 @@ function BlogDetail({
                     <h2 className="news-explore__title">Discover what’s new at Kite</h2>
                   </div>
                   <div className="news-explore__search">
+                    <SearchIcon className="news-explore__search-icon" />
                     <input
                       type="search"
                       placeholder="Search stories by keyword..."

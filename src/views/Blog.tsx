@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, type MouseEvent } from 'react';
 import { Link } from '@/lib/router';
 import type { BlogPost } from '@/lib/blogShared';
+import { MailIcon, PhoneIcon } from '../components/ContactIcons';
 import { formatNewsDate } from '../utils/newsUtils';
 
 const truncate = (text: string, length = 240) => {
@@ -190,8 +191,14 @@ function Blog() {
               <h3>Media & Press Enquiries</h3>
               <p>Collaborate with our communications team for interviews, coverage, and institutional insights.</p>
               <ul className="news-sidebar-card__list">
-                <li>📞 +91 98765 43210</li>
-                <li>✉️ media@kiteaviation.in</li>
+                <li>
+                  <PhoneIcon />
+                  <span>+91 81470 16007</span>
+                </li>
+                <li>
+                  <MailIcon />
+                  <span>media@kiteaviation.in</span>
+                </li>
               </ul>
               <Link className="news-sidebar-card__btn" to="/contact">
                 Contact Team

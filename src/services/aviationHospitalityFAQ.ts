@@ -207,4 +207,4 @@ export function isBroadIndustryQuestion(userNorm) {
 export const INDUSTRY_OPEN_FALLBACK =
   'That’s a good industry question. In aviation and hospitality, careers span airlines, airports, travel, hotels, and customer-facing roles — with strong emphasis on safety, communication, grooming, and service excellence.\n\n' +
   'I can explain general concepts (airports, cabin/ground roles, GDS, guest service, etc.). For anything specific to Kite Institute — courses, fees, or admissions — ask and I’ll connect you to our programs.\n\n' +
-  '📞 +91 70228 33935 · ✉️ enquiry@kiteaviation.in';
+  '📞 +91 81470 16007 · ✉️ enquiry@kiteaviation.in';

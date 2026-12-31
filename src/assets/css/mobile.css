@@ -318,11 +318,12 @@ body.kite-it-page-active .mobile-menu {
     top: -3px;
     right: initial;
 }
-.nav-menu a.item {
+.nav-menu a.item,
+.nav-menu button.item {
     font-size: 24px;
     white-space: nowrap;
     margin: 0 0 0;
-    font-weight: 200;
+    font-weight: 400;
     height: auto;
 }
 .nav-menu .item .front, .nav-menu .item .bottom {
