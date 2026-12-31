@@ -238,9 +238,6 @@ function BlogDetail({
                   <a className="news-share__icon facebook tooltip-btn" href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">
                     <span className="tooltip-txt">Share on Facebook</span>
                   </a>
-                  <a className="news-share__icon twitter tooltip-btn" href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X">
-                    <span className="tooltip-txt">Share on X</span>
-                  </a>
                   <a className="news-share__icon whatsapp tooltip-btn" href={`https://api.whatsapp.com/send?text=${encodedTitle}%20${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">
                     <span className="tooltip-txt">Share on WhatsApp</span>
                   </a>

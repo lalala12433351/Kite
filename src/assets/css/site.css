@@ -6955,9 +6955,6 @@ a.hit-area.apply-now {
 .social-nav .links .whatsapp {
     background-image: url(/icons/whatsapp-icon-footer.svg);
 }
-.social-nav .links .twitter {
-    background-image: url(/icons/twitter-icon-footer.svg);
-}
 .social-nav .links {
     float: left;
     width: 100%;
@@ -9165,10 +9162,6 @@ input[type="file"]::file-selector-button {
 
 .news-share__icon.instagram {
     background-image: url(/icons/instagram-icon-footer.svg);
-}
-
-.news-share__icon.twitter {
-    background-image: url(/icons/twitter-icon-footer.svg);
 }
 
 .news-share__icon.youtube {

@@ -34,7 +34,7 @@ function Footer() {
           </a>
         </li>
         <li>
-          <a href="https://www.instagram.com/kite.aviation/" target="_blank" rel="noopener noreferrer" className="tooltip-btn">
+          <a href="https://www.instagram.com/kiteaviation/" target="_blank" rel="noopener noreferrer" className="tooltip-btn">
             <span className="tooltip-txt">Instagram</span>
             <img src={getAssetUrl("icons/instagram-icon-footer.svg")} alt="Instagram"/>
           </a>
@@ -49,12 +49,6 @@ function Footer() {
           <a href="https://api.whatsapp.com/send/?phone=918147016007&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" className="tooltip-btn">
             <span className="tooltip-txt">WhatsApp</span>
             <img src={getAssetUrl("icons/whatsapp-icon-footer.svg")} alt="WhatsApp"/>
-          </a>
-        </li>
-        <li>
-          <a href="https://x.com/kiteaviation" target="_blank" rel="noopener noreferrer" className="tooltip-btn">
-            <span className="tooltip-txt">X</span>
-            <img src={getAssetUrl("icons/twitter-icon-footer.svg")} alt="X"/>
           </a>
         </li>
       </ul>
