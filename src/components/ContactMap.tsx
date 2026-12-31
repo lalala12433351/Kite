@@ -1,31 +1,29 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
+import dynamic from 'next/dynamic';
+import { GOOGLE_MAPS_API_KEY } from '../utils/googleMaps';
+import ContactGoogleMap from './ContactGoogleMap';
+
+// OpenStreetMap fallback, only downloaded when Google Maps is unavailable.
+const ContactMapView = dynamic(() => import('./ContactMapView'), {
+  ssr: false,
+  loading: () => <div className="contact-map contact-map--loading" aria-hidden="true" />,
+});
+
+// Google reports a rejected key only once per page load, so remember it across visits.
+let googleMapsFailed = false;
 
 function ContactMap() {
-  const [MapView, setMapView] = useState(null);
-
-  useEffect(() => {
-    let active = true;
-
-    import('./ContactMapView').then((module) => {
-      if (active) {
-        setMapView(() => module.default);
-      }
-    });
-
-    return () => {
-      active = false;
-    };
+  const [useFallback, setUseFallback] = useState(!GOOGLE_MAPS_API_KEY || googleMapsFailed);
+  const handleError = useCallback(() => {
+    googleMapsFailed = true;
+    setUseFallback(true);
   }, []);
 
   return (
     <div className="map-embed-wrap">
-      {MapView ? (
-        <MapView />
-      ) : (
-        <div className="contact-map contact-map--loading" aria-hidden="true" />
-      )}
+      {useFallback ? <ContactMapView /> : <ContactGoogleMap onError={handleError} />}
     </div>
   );
 }

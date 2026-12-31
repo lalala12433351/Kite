@@ -2043,7 +2043,8 @@ item.title {
         margin: 0 0 20px;
         background: rgba(10, 55, 127, 1);
     }
-.map-leaflet-pin-host .map-custom-marker {
+.map-leaflet-pin-host .map-custom-marker,
+.map-google-pin-host .map-custom-marker {
     transform: scale(0.86);
     transform-origin: bottom center;
 }

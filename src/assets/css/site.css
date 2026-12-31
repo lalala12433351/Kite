@@ -6788,7 +6788,8 @@ a.magazine {
     z-index: 0;
     overflow: hidden;
 }
-.contact-us .contact-map.leaflet-container {
+.contact-us .contact-map.leaflet-container,
+.contact-us .contact-map--google {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -6809,6 +6810,22 @@ a.magazine {
 .map-leaflet-pin-host {
     background: transparent !important;
     border: none !important;
+}
+/* Zero-size anchor at the lat/lng; the pin tip sits on it. */
+.map-google-pin-host {
+    position: absolute;
+    width: 0;
+    height: 0;
+}
+.map-google-pin-host .map-custom-marker {
+    position: absolute;
+    left: -36px;
+    bottom: 0;
+    width: 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
 }
 /* Marker is anchored to lat/lng by Leaflet — moves correctly on pan/zoom. */
 .map-leaflet-pin-host .map-custom-marker {
