@@ -15247,3 +15247,48 @@ body.kite-it-page-active main {
 @media (max-width: 800px) {
   .page-meta-admin__toolbar { flex-direction: column; }
 }
+
+/* Superadmin: team editor */
+.team-admin__toolbar {
+  position: sticky; top: 72px; z-index: 5; padding: 12px 0; background: #f8fafc;
+}
+.team-admin__body {
+  display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 0; border: 0; min-width: 0;
+}
+.team-admin__group-head {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+}
+.team-admin__group-head h3 { margin-bottom: 4px; }
+.team-admin__member {
+  display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 18px;
+  padding: 18px 0; border-top: 1px solid #e2e8f0;
+}
+.team-admin__photo {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.team-admin__photo > img,
+.team-admin__photo > span {
+  width: 120px; height: 120px; border-radius: 12px; background: #f1f5f9; object-fit: cover;
+}
+.team-admin__photo > span {
+  display: flex; align-items: center; justify-content: center; color: #64748b; font-size: 12px;
+}
+.team-admin__file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.team-admin__file:focus-visible + label { outline: 2px solid #0a377f; outline-offset: 2px; }
+.team-admin textarea {
+  display: block; width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #cbd5e1;
+  border-radius: 10px; background: #fff; font: 400 14px/1.5 Arial, sans-serif; color: #0f172a; resize: vertical;
+}
+.team-admin button:disabled { opacity: .45; cursor: default; }
+@media (max-width: 800px) {
+  .team-admin__toolbar { position: static; }
+}
+@media (max-width: 640px) {
+  .team-admin__member { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Team page: member without a photo */
+.team-image-fallback {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: #0a377f; font-size: 96px; font-weight: 700;
+}

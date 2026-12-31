@@ -9,10 +9,11 @@ import AviationCareersAdmin from './AviationCareersAdmin';
 import NewsAdmin from './NewsAdmin';
 import GalleryAdminHub from './GalleryAdminHub';
 import HiringPartnersAdmin from './HiringPartnersAdmin';
+import TeamAdmin from './TeamAdmin';
 import BlogsAdmin from './BlogsAdmin';
 import PageMetaAdmin from './PageMetaAdmin';
 
-type Tab = 'home' | 'partners' | 'blogs' | 'seo' | 'certificates' | 'careers' | 'aviation' | 'news' | 'gallery';
+type Tab = 'home' | 'team' | 'partners' | 'blogs' | 'seo' | 'certificates' | 'careers' | 'aviation' | 'news' | 'gallery';
 
 type Certificate = {
   id: number;
@@ -32,7 +33,7 @@ const emptyForm = {
   status: 'valid',
 };
 
-const VALID_TABS: Tab[] = ['home', 'partners', 'blogs', 'seo', 'certificates', 'careers', 'aviation', 'news', 'gallery'];
+const VALID_TABS: Tab[] = ['home', 'team', 'partners', 'blogs', 'seo', 'certificates', 'careers', 'aviation', 'news', 'gallery'];
 
 function PortalIcon({ children }: { children: ReactNode }) {
   return (
@@ -49,6 +50,18 @@ const TILES: {
   tone: 'blue' | 'amber' | 'green' | 'violet';
   icon: ReactNode;
 }[] = [
+  {
+    id: 'team',
+    title: 'Team',
+    description: 'Add, edit, reorder, or remove team members and edit the Team page text.',
+    tone: 'blue',
+    icon: (
+      <PortalIcon>
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 21v-1a7 7 0 0 1 7-7h2a7 7 0 0 1 7 7v1" />
+      </PortalIcon>
+    ),
+  },
   {
     id: 'partners',
     title: 'Hiring Partners',
@@ -525,6 +538,15 @@ function SuperadminPortal() {
                 </button>
               ))}
             </div>
+          </section>
+        )}
+
+        {activeTab === 'team' && (
+          <section className="superadmin-section">
+            <button type="button" className="superadmin-back" onClick={() => goTab('home')}>
+              ← Dashboard
+            </button>
+            <TeamAdmin onToast={showToast} />
           </section>
         )}
 
