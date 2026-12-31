@@ -11,8 +11,15 @@ export const runtime = 'nodejs';
 export async function GET() {
   const unauthorized = await requireAdmin();
   if (unauthorized) return unauthorized;
-  const certificates = readCertificates().sort((a, b) => Number(b.id) - Number(a.id));
-  return Response.json({ success: true, certificates });
+  try {
+    const certificates = readCertificates().sort((a, b) => Number(b.id) - Number(a.id));
+    return Response.json({ success: true, certificates });
+  } catch (error) {
+    return Response.json(
+      { success: false, error: error instanceof Error ? error.message : 'Failed to load certificates' },
+      { status: 500 },
+    );
+  }
 }
 
 export async function POST(request: Request) {

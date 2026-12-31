@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import DOMPurify from 'isomorphic-dompurify';
-import { dataDir } from '@/lib/persistentStore';
+import { assertStorageSafe, dataDir } from '@/lib/persistentStore';
 
 export { dataDir };
 
@@ -53,6 +53,7 @@ export function readContent(kind) {
 }
 
 export function writeContent(kind, data) {
+  assertStorageSafe();
   const file = contentFile(kind);
   if (!file) throw new Error('Unknown content type');
   fs.mkdirSync(path.dirname(file), { recursive: true });

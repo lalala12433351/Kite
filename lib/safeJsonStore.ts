@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { dataDir } from '@/lib/content';
+import { assertStorageSafe, dataDir } from '@/lib/persistentStore';
 
 const BACKUP_DIR = path.join(dataDir, 'backups');
 const MAX_BACKUPS_PER_FILE = 30;
@@ -48,11 +48,21 @@ export function backupJsonFile(filePath: string) {
   return dest;
 }
 
+/** True when earlier versions of this file were backed up, so it held data before. */
+export function hasBackups(filePath: string) {
+  if (!fs.existsSync(BACKUP_DIR)) return false;
+  const prefix = `${path.basename(filePath, '.json')}.`;
+  return fs.readdirSync(BACKUP_DIR).some((name) => name.startsWith(prefix) && name.endsWith('.json'));
+}
+
 /**
  * Write JSON atomically: temp file in the same directory, then rename.
  * Creates a backup of the previous file first when it exists.
+ * Refuses when the storage folder would be wiped by the next deploy, unless
+ * `allowUnsafeStorage` is set (for data that is better kept briefly than refused).
  */
-export function atomicWriteJson(filePath: string, data: unknown) {
+export function atomicWriteJson(filePath: string, data: unknown, options?: { allowUnsafeStorage?: boolean }) {
+  if (!options?.allowUnsafeStorage) assertStorageSafe();
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
   backupJsonFile(filePath);
 

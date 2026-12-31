@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { dataDir } from '@/lib/content';
-import { atomicWriteJson } from '@/lib/safeJsonStore';
+import { atomicWriteJson, hasBackups } from '@/lib/safeJsonStore';
 import { CERTIFICATE_BATCHES, isKnownBatch } from '@/lib/certificateBatches';
 
 export type CertificateStatus = 'valid' | 'revoked' | 'expired';
@@ -23,6 +23,9 @@ const FILE = path.join(dataDir, 'certificates.json');
 
 function ensureFile() {
   if (!fs.existsSync(FILE)) {
+    if (hasBackups(FILE)) {
+      throw new Error('The certificates file is missing. Restore it from the backups folder before making changes.');
+    }
     fs.mkdirSync(path.dirname(FILE), { recursive: true });
     fs.writeFileSync(FILE, '[]\n', 'utf8');
   }
@@ -61,11 +64,15 @@ function deriveStatus(cert: Omit<Certificate, 'status'> & { status?: Certificate
   return 'valid';
 }
 
+/**
+ * Throws when the stored list cannot be read. Returning an empty list instead
+ * would let the next save replace every certificate.
+ */
 export function readCertificates(): Certificate[] {
   ensureFile();
   try {
     const raw = JSON.parse(fs.readFileSync(FILE, 'utf8'));
-    if (!Array.isArray(raw)) return [];
+    if (!Array.isArray(raw)) throw new Error('not a list');
     return raw.map((item) => {
       const batch = String(item.batch || item.course || '').trim();
       const base = {
@@ -82,14 +89,22 @@ export function readCertificates(): Certificate[] {
       };
       return { ...base, status: deriveStatus(base) };
     });
-  } catch {
-    return [];
+  } catch (error) {
+    console.error('[certificates] cannot read stored list', error);
+    throw new Error(
+      'The certificates file cannot be read, so nothing was changed. Restore it from the backups folder before making changes.',
+    );
   }
 }
 
 export function writeCertificates(list: Certificate[]) {
-  ensureFile();
-  atomicWriteJson(FILE, Array.isArray(list) ? list : []);
+  if (!Array.isArray(list)) throw new Error('Certificates must be a list');
+  const existing = readCertificates();
+  // Deleting the last certificate is fine; emptying a longer list is not.
+  if (!list.length && existing.length > 1) {
+    throw new Error(`Refusing to save an empty certificate list: that would delete ${existing.length} certificates.`);
+  }
+  atomicWriteJson(FILE, list);
   return list;
 }
 

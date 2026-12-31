@@ -35,6 +35,7 @@ export function saveFormLead(type: string, fields: Record<string, unknown>) {
 
   const existing = readLeads();
   existing.push(entry);
-  atomicWriteJson(filePath, existing.slice(-MAX_LEADS));
+  // Never turn away a public enquiry because of a storage setup problem.
+  atomicWriteJson(filePath, existing.slice(-MAX_LEADS), { allowUnsafeStorage: true });
   return entry;
 }

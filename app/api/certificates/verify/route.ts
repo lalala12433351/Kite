@@ -2,6 +2,14 @@ import { verifyCertificate } from '@/lib/certificates';
 
 export const runtime = 'nodejs';
 
+function unavailable(error: unknown) {
+  console.error('[certificates] verification failed', error);
+  return Response.json(
+    { success: false, error: 'Verification is temporarily unavailable. Please try again later.' },
+    { status: 503 },
+  );
+}
+
 export async function POST(request: Request) {
   try {
     const contentType = request.headers.get('content-type') || '';
@@ -34,10 +42,7 @@ export async function POST(request: Request) {
       certificate: result.certificate,
     });
   } catch (error) {
-    return Response.json(
-      { success: false, error: error instanceof Error ? error.message : 'Verification failed' },
-      { status: 500 },
-    );
+    return unavailable(error);
   }
 }
 
@@ -48,10 +53,14 @@ export async function GET(request: Request) {
   if (!code.trim() || !name.trim()) {
     return Response.json({ success: false, error: 'Certificate number and student name are required' }, { status: 400 });
   }
-  const result = verifyCertificate(code, name);
-  if (!result.ok) {
-    const status = result.reason === 'not_found' ? 404 : 400;
-    return Response.json({ success: false, error: result.error, reason: result.reason }, { status });
+  try {
+    const result = verifyCertificate(code, name);
+    if (!result.ok) {
+      const status = result.reason === 'not_found' ? 404 : 400;
+      return Response.json({ success: false, error: result.error, reason: result.reason }, { status });
+    }
+    return Response.json({ success: true, message: result.message, certificate: result.certificate });
+  } catch (error) {
+    return unavailable(error);
   }
-  return Response.json({ success: true, message: result.message, certificate: result.certificate });
 }

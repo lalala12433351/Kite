@@ -1,10 +1,13 @@
 import { requireAdmin } from '@/lib/session';
 import { runGalleryAdmin } from '@/lib/galleryAdminCore';
+import { assertStorageSafe } from '@/lib/persistentStore';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
 
 export const runtime = 'nodejs';
+
+const READ_ACTIONS = new Set(['list_albums', 'get_gallery_settings']);
 
 async function fieldsFromRequest(request) {
   const type = request.headers.get('content-type') || '';
@@ -41,6 +44,13 @@ export async function POST(request) {
   const denied = await requireAdmin();
   if (denied) return denied;
   const { fields, files } = await fieldsFromRequest(request);
+  if (!READ_ACTIONS.has(fields.action)) {
+    try {
+      assertStorageSafe();
+    } catch (error) {
+      return Response.json({ status: 'error', message: error.message }, { status: 400 });
+    }
+  }
   const result = await runGalleryAdmin(fields, files);
   return new Response(result.body, {
     status: result.status || 200,

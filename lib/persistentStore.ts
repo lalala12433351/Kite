@@ -122,43 +122,117 @@ function seedDir(dest: string, bundled: string, previous: string[]) {
   copyMissing(bundled, dest);
 }
 
-function resolveRoots() {
-  if (process.env.KITE_DATA_DIR) {
-    const root = process.env.KITE_DATA_DIR;
-    const data = path.join(root, 'data');
-    const uploads = path.join(root, 'uploads');
-    const gallery = path.join(root, 'gallery');
-    seedDir(data, bundledDataDir(), []);
-    seedDir(uploads, bundledUploadsDir(), []);
-    seedDir(gallery, bundledGalleryDir(), []);
-    return { data, uploads, gallery };
-  }
+type Roots = { data: string; uploads: string; gallery: string };
 
-  if (!isHostingerAccount()) {
-    return {
-      data: bundledDataDir(),
-      uploads: bundledUploadsDir(),
-      gallery: bundledGalleryDir(),
-    };
-  }
-
-  const root = path.join(process.env.HOME || os.homedir(), 'kite-cms', domainKey());
-  const data = path.join(root, 'data');
-  const uploads = path.join(root, 'uploads');
-  const gallery = path.join(root, 'gallery');
-  seedDir(data, bundledDataDir(), findDirsNamed('data'));
-  seedDir(uploads, bundledUploadsDir(), findDirsNamed('uploads', 'public'));
-  seedDir(gallery, bundledGalleryDir(), findDirsNamed('gallery', 'images'));
-  return { data, uploads, gallery };
+function bundledRoots(): Roots {
+  return { data: bundledDataDir(), uploads: bundledUploadsDir(), gallery: bundledGalleryDir() };
 }
 
-const roots = resolveRoots();
+function rootsIn(root: string): Roots {
+  return {
+    data: path.join(root, 'data'),
+    uploads: path.join(root, 'uploads'),
+    gallery: path.join(root, 'gallery'),
+  };
+}
+
+function hostingerRoot() {
+  return path.join(process.env.HOME || os.homedir(), 'kite-cms', domainKey());
+}
+
+function errorText(error: unknown) {
+  return error instanceof Error ? error.message : String(error);
+}
+
+/** Why a configured KITE_DATA_DIR would lose content, or null when it is usable. */
+function configuredDirProblem(root: string) {
+  if (!path.isAbsolute(root)) return `KITE_DATA_DIR must be a full path, but it is "${root}".`;
+  const resolved = path.resolve(root);
+  const cwd = path.resolve(process.cwd());
+  if (resolved === cwd || resolved.startsWith(`${cwd}${path.sep}`) || resolved.split(path.sep).includes('hbuilds')) {
+    return `KITE_DATA_DIR (${resolved}) is inside the deployed code, which every deploy replaces.`;
+  }
+  return null;
+}
+
+function prepareRoots(roots: Roots, previous: Roots[], searchOldBuilds: boolean) {
+  const older = (key: keyof Roots) => previous.map((item) => item[key]);
+  seedDir(roots.data, bundledDataDir(), [...older('data'), ...(searchOldBuilds ? findDirsNamed('data') : [])]);
+  seedDir(roots.uploads, bundledUploadsDir(), [
+    ...older('uploads'),
+    ...(searchOldBuilds ? findDirsNamed('uploads', 'public') : []),
+  ]);
+  seedDir(roots.gallery, bundledGalleryDir(), [
+    ...older('gallery'),
+    ...(searchOldBuilds ? findDirsNamed('gallery', 'images') : []),
+  ]);
+  for (const dir of Object.values(roots)) fs.accessSync(dir, fs.constants.R_OK | fs.constants.W_OK);
+}
+
+/**
+ * Pick the content folder. `problem` is set when saved content would not survive
+ * a deploy: pages can still read, but assertStorageSafe() refuses admin saves.
+ */
+function resolveStorage(): { roots: Roots; problem: string | null } {
+  const configured = String(process.env.KITE_DATA_DIR || '').trim();
+  const onHostinger = isHostingerAccount();
+  let problem: string | null = null;
+
+  if (configured) {
+    problem = configuredDirProblem(configured);
+    if (!problem) {
+      const roots = rootsIn(configured);
+      try {
+        // Bring over content already in the automatic folder, so setting the variable never looks like a wipe.
+        prepareRoots(roots, onHostinger ? [rootsIn(hostingerRoot())] : [], false);
+        return { roots, problem: null };
+      } catch (error) {
+        problem = `KITE_DATA_DIR (${configured}) cannot be used: ${errorText(error)}`;
+      }
+    }
+  }
+
+  if (onHostinger) {
+    const root = hostingerRoot();
+    const roots = rootsIn(root);
+    try {
+      prepareRoots(roots, [], true);
+      return { roots, problem };
+    } catch (error) {
+      return { roots: bundledRoots(), problem: problem || `The content folder (${root}) cannot be used: ${errorText(error)}` };
+    }
+  }
+
+  if (!problem && process.env.NODE_ENV === 'production') {
+    problem = 'No permanent content folder was found, so saved content would be lost on the next deploy.';
+  }
+  return { roots: bundledRoots(), problem };
+}
+
+const { roots, problem: storageProblem } = resolveStorage();
+
+if (process.env.NODE_ENV === 'production' && process.env.NEXT_PHASE !== 'phase-production-build') {
+  if (storageProblem) {
+    console.error(`[storage] ADMIN SAVES ARE OFF. ${storageProblem} Set KITE_DATA_DIR to a full path outside the deploy folder.`);
+  } else {
+    console.info(`[storage] Content folder: ${path.dirname(roots.data)}`);
+  }
+}
 
 export const dataDir = roots.data;
 export const uploadsDir = roots.uploads;
 export const galleryFilesDir = roots.gallery;
 
+/** Throw when content saved now would be lost on the next deploy. */
+export function assertStorageSafe() {
+  if (!storageProblem) return;
+  throw new Error(
+    `Not saved. ${storageProblem} Ask a developer to set KITE_DATA_DIR to a full path outside the deploy folder, then restart the site.`,
+  );
+}
+
 export function uploadFolder(kind: string) {
+  assertStorageSafe();
   const dir = path.join(uploadsDir, kind);
   fs.mkdirSync(dir, { recursive: true });
   return dir;
