@@ -51,8 +51,9 @@ export default function RootLayout({ children }) {
         <Suspense fallback={null}>
           <GoogleTagManager />
           <ScrollToTop />
-          {children}
         </Suspense>
+        {/* Keep children outside Suspense: a boundary here streams a 200 before notFound() can set a 404. */}
+        {children}
       </body>
     </html>
   );

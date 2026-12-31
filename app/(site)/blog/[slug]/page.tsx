@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import PageComponent from '@/src/views/BlogDetail';
 import { getBlogBySlug, getPublicBlogs, isPostPublic } from '@/lib/blogs';
 import {
@@ -9,7 +10,6 @@ import {
   getSeoDescription,
   getSeoTitle,
 } from '@/lib/blogSeo';
-import { toNextMetadata } from '@/lib/pageMetaStore';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const resolved = await params;
   const post = getBlogBySlug(resolved.slug);
   if (!post || !isPostPublic(post)) {
-    return toNextMetadata('blogDetail');
+    notFound();
   }
 
   const title = getSeoTitle(post) || post.title;
@@ -71,11 +71,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function BlogDetailPage({ params }: PageProps) {
   const resolved = await params;
   const post = getBlogBySlug(resolved.slug);
-  const published = post && isPostPublic(post) ? post : null;
-  const jsonLd = published ? buildBlogPostingJsonLd(published, siteUrl()) : null;
-  const related = published
-    ? getPublicBlogs().filter((item) => item.slug !== published.slug)
-    : [];
+  if (!post || !isPostPublic(post)) {
+    notFound();
+  }
+  const jsonLd = buildBlogPostingJsonLd(post, siteUrl());
+  const related = getPublicBlogs().filter((item) => item.slug !== post.slug);
 
   return (
     <>
@@ -86,9 +86,9 @@ export default async function BlogDetailPage({ params }: PageProps) {
         />
       ) : null}
       <PageComponent
-        initialPost={published}
+        initialPost={post}
         related={related}
-        canonicalUrl={published ? published.canonicalUrl || `${siteUrl()}/blog/${published.slug}` : ''}
+        canonicalUrl={post.canonicalUrl || `${siteUrl()}/blog/${post.slug}`}
       />
     </>
   );
