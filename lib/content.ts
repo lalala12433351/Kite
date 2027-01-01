@@ -34,6 +34,16 @@ export function contentFile(kind) {
   return path.join(dataDir, name);
 }
 
+/** Posts saved before the site moved point at old-site image URLs that now return 404. Serve our copies instead. */
+function localCareerThumb(thumb) {
+  return typeof thumb === 'string'
+    ? thumb.replace(
+        /^https?:\/\/(?:www\.)?kiteaviation\.in\/(careers|aviation-careers)\/images\/(img[123]|spice|indigo|airindia)\.jpg$/,
+        '/images/$1/$2.jpg',
+      )
+    : thumb;
+}
+
 export function readContent(kind) {
   const file = contentFile(kind);
   if (!file) return null;
@@ -47,7 +57,7 @@ export function readContent(kind) {
     });
   }
   if ((kind === 'careers' || kind === 'aviation-careers') && Array.isArray(data)) {
-    return data.map((post) => ({ ...post, content: sanitizeHtml(post.content) }));
+    return data.map((post) => ({ ...post, thumb: localCareerThumb(post.thumb), content: sanitizeHtml(post.content) }));
   }
   return data;
 }
